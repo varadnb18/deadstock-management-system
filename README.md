@@ -128,6 +128,38 @@ stateDiagram-v2
     Scrapped --> [*]
 ```
 
+### 4. Inter-Lab Equipment Transfer Workflow (Upcoming Feature)
+
+*Note: This feature is currently in the development roadmap and is not yet implemented.*
+
+When equipment needs to be moved from one lab to another within the same department, a transfer request is initiated to ensure proper tracking of assets.
+
+```mermaid
+sequenceDiagram
+    participant S_LI as Source Lab Incharge
+    participant D_LI as Destination Lab Incharge
+    participant DSR as DSR Incharge
+    
+    S_LI->>D_LI: Initiates Transfer Request
+    Note over D_LI: Reviews equipment condition & necessity
+    
+    alt Transfer Accepted
+        D_LI->>DSR: Approves Transfer
+    else Transfer Rejected
+        D_LI-->>S_LI: Rejects Transfer Request
+    end
+    
+    Note over DSR: Verifies Department Records
+    alt Approved by DSR
+        DSR->>DSR: Updates Dept DSR Records
+        DSR-->>S_LI: Notifies Source Lab (Removed)
+        DSR-->>D_LI: Notifies Dest Lab (Added)
+    else Rejected by DSR
+        DSR-->>S_LI: Returns with Remarks
+        DSR-->>D_LI: Returns with Remarks
+    end
+```
+
 ---
 
 ## 🗄️ Database Architecture (Key Entities)
